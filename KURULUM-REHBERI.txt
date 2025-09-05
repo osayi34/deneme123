@@ -1,0 +1,53 @@
+=== ONLINE YILDIZNAME UYGULAMASI KURULUM REHBERİ ===
+
+GEREKSINIMLER:
+- Node.js (nodejs.org'dan indirin)
+- Bilgisayarınızda komut satırı erişimi
+
+KURULUM ADIMLARI:
+
+1. NODE.JS KURULUMUNU DOĞRULAYIN
+   Komut satırını açın (CMD veya PowerShell) ve şunu yazın:
+   node --version
+   npm --version
+   
+   Versiyon numaraları görünüyorsa kurulum başarılı.
+
+2. PROJE DOSYALARINI HAZIRLAYIN
+   - v0'dan projeyi ZIP olarak indirin (sağ üst köşedeki üç nokta > "Download ZIP")
+   - ZIP'i masaüstüne veya istediğiniz klasöre çıkarın
+
+3. PROJE KLASÖRÜNE GİDİN
+   Komut satırında proje klasörüne gidin:
+   cd /d C:\Users\KULLANICI_ADI\Desktop\PROJE_KLASORU_ADI
+   
+   Örnek:
+   cd /d C:\Users\SERCAN\Desktop\yildizname-app
+
+4. BAĞIMLILIKLARI YÜKLEYIN
+   npm install --legacy-peer-deps
+   
+   Bu işlem birkaç dakika sürebilir.
+   
+   Eğer hata alırsanız:
+   npm cache clean --force
+   npm install --legacy-peer-deps
+
+5. GELİŞTİRME SUNUCUSUNU BAŞLATIN
+   npm run dev
+
+6. UYGULAMAYI AÇIN
+   Tarayıcınızda şu adrese gidin:
+   http://localhost:3000
+
+SORUN GİDERME:
+
+- "package.json bulunamadı" hatası: Doğru klasöre gittiğinizden emin olun
+- "ERESOLVE" hatası: --legacy-peer-deps parametresini kullanın
+- "localhost bağlanamıyor": npm run dev komutunun başarıyla çalıştığından emin olun
+- Sunucuyu durdurmak için: Ctrl+C tuşlarına basın
+
+NOTLAR:
+- Uygulama tamamen çevrimdışı çalışır
+- Veriler tarayıcıda saklanır, sunucuya gönderilmez
+- Her analiz benzersiz sonuçlar üretir

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Yıldızname</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1d4e89 0%, #2563eb 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 0;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            font-size: 2rem;
+            color: #ffd700;
+            margin: 20px 0;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ffd700;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #1d4e89;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .results h2 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .result-section h3 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .result-section p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .numbers {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .number {
+            background: #ffd700;
+            color: #1d4e89;
+            padding: 10px 15px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .colors {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .color {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .new-analysis-btn {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .new-analysis-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .results {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Online Yıldızname</h1>
+            <div class="stars">✨ ⭐ ✨</div>
+            <p>Geleneksel Türk yıldızname sanatı ile geleceğinizi keşfedin</p>
+        </div>
+
+        <div class="form-container" id="formContainer">
+            <form id="yildizname-form">
+                <div class="form-group">
+                    <label for="name">Adınız:</label>
+                    <input type="text" id="name" name="name" placeholder="Adınızı giriniz" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="motherName">Anne Adınız:</label>
+                    <input type="text" id="motherName" name="motherName" placeholder="Anne adınızı giriniz" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="birthDate">Doğum Tarihiniz:</label>
+                    <input type="date" id="birthDate" name="birthDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="question">Sorunuz (İsteğe bağlı):</label>
+                    <textarea id="question" name="question" placeholder="Merak ettiğiniz konuyu yazınız..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Yıldızname Analizi Yap</button>
+            </form>
+        </div>
+
+        <div class="results" id="results">
+            <h2>🌟 Yıldızname Analiziniz 🌟</h2>
+            <div id="analysisContent"></div>
+            <button class="new-analysis-btn" onclick="newAnalysis()">Yeni Analiz Yap</button>
+        </div>
+    </div>
+
+    <script>
+        // Türk harflerinin numeroloji değerleri
+        const TURKISH_LETTER_VALUES = {
+            'A': 1, 'B': 2, 'C': 3, 'Ç': 4, 'D': 5, 'E': 6, 'F': 7, 'G': 8, 'Ğ': 9, 'H': 10,
+            'I': 11, 'İ': 12, 'J': 13, 'K': 14, 'L': 15, 'M': 16, 'N': 17, 'O': 18, 'Ö': 19, 'P': 20,
+            'R': 21, 'S': 22, 'Ş': 23, 'T': 24, 'U': 25, 'Ü': 26, 'V': 27, 'Y': 28, 'Z': 29
+        };
+
+        // Geleneksel yıldızname metinleri
+        const YILDIZNAME_TEXTS = {
+            personality: [
+                "Güçlü bir karaktere sahipsiniz ve liderlik özellikleriniz gelişmiştir.",
+                "Yaratıcı ve sanatsal yetenekleriniz dikkat çekicidir.",
+                "Sabırlı ve kararlı bir yapınız var, hedeflerinize ulaşmakta başarılısınız.",
+                "Sosyal ve iletişim becerileriniz güçlüdür.",
+                "Analitik düşünce yapınız ve detaycı yaklaşımınız öne çıkar.",
+                "Duygusal zeka ve empati yeteneğiniz yüksektir.",
+                "Maceracı ruhunuz ve özgürlük aşkınız belirgindir.",
+                "Pratik zeka ve problem çözme beceriniz gelişmiştir.",
+                "Manevi değerlere bağlı ve sezgileri güçlü bir kişiliğiniz var."
+            ],
+            future: [
+                "Yakın gelecekte önemli bir fırsat kapınızı çalacak.",
+                "Sabır gösterdiğiniz bir konuda olumlu gelişmeler yaşanacak.",
+                "Yeni bir dostluk hayatınıza renk katacak.",
+                "Maddi konularda iyileşme ve bereket dönemi başlayacak.",
+                "Sağlık konusunda dikkatli olmanız gereken bir dönemdesiniz.",
+                "Aşk hayatınızda heyecan verici gelişmeler olacak.",
+                "Kariyer konusunda yükselme ve tanınma fırsatları doğacak.",
+                "Aile içi mutluluk ve huzur artacak.",
+                "Uzun süredir planladığınız bir proje gerçekleşecek."
+            ],
+            advice: [
+                "Kararlarınızı verirken sezgilerinizi dinleyin.",
+                "Çevrenizdekilere karşı daha anlayışlı olmaya çalışın.",
+                "Hedeflerinize odaklanın ve sabırlı olun.",
+                "Yeni deneyimlere açık olun, öğrenmeye devam edin.",
+                "Maddi konularda temkinli davranın.",
+                "Sağlığınıza daha fazla önem verin.",
+                "İletişim becerilerinizi geliştirmeye odaklanın.",
+                "Geçmişi geride bırakıp geleceğe odaklanın.",
+                "Manevi gelişiminize zaman ayırın."
+            ]
+        };
+
+        const LUCKY_COLORS = [
+            { name: 'Mavi', hex: '#1d4e89' },
+            { name: 'Altın', hex: '#ffd700' },
+            { name: 'Yeşil', hex: '#10b981' },
+            { name: 'Mor', hex: '#8b5cf6' },
+            { name: 'Kırmızı', hex: '#ef4444' },
+            { name: 'Turuncu', hex: '#f97316' },
+            { name: 'Pembe', hex: '#ec4899' },
+            { name: 'Turkuaz', hex: '#06b6d4' }
+        ];
+
+        function calculateNameValue(name) {
+            return name.toUpperCase().split('').reduce((sum, char) => {
+                return sum + (TURKISH_LETTER_VALUES[char] || 0);
+            }, 0);
+        }
+
+        function reduceToSingleDigit(num) {
+            while (num > 9) {
+                num = num.toString().split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+            }
+            return num;
+        }
+
+        function calculateBirthNumber(birthDate) {
+            const date = new Date(birthDate);
+            const day = date.getDate();
+            const month = date.getMonth() + 1;
+            const year = date.getFullYear();
+            
+            return reduceToSingleDigit(day + month + year);
+        }
+
+        function generateLuckyNumbers(nameValue, motherNameValue, birthNumber) {
+            const base = reduceToSingleDigit(nameValue + motherNameValue + birthNumber);
+            const numbers = [];
+            
+            for (let i = 0; i < 6; i++) {
+                let num = (base + i * 3) % 50 + 1;
+                if (!numbers.includes(num)) {
+                    numbers.push(num);
+                }
+            }
+            
+            return numbers.slice(0, 6);
+        }
+
+        function selectRandomFromArray(array, count = 1) {
+            const shuffled = [...array].sort(() => 0.5 - Math.random());
+            return count === 1 ? shuffled[0] : shuffled.slice(0, count);
+        }
+
+        function generateAnalysis(formData) {
+            const nameValue = calculateNameValue(formData.name);
+            const motherNameValue = calculateNameValue(formData.motherName);
+            const birthNumber = calculateBirthNumber(formData.birthDate);
+            const totalValue = nameValue + motherNameValue + birthNumber;
+            const destinyNumber = reduceToSingleDigit(totalValue);
+
+            const luckyNumbers = generateLuckyNumbers(nameValue, motherNameValue, birthNumber);
+            const luckyColors = selectRandomFromArray(LUCKY_COLORS, 3);
+            
+            const personality = selectRandomFromArray(YILDIZNAME_TEXTS.personality, 2);
+            const future = selectRandomFromArray(YILDIZNAME_TEXTS.future, 2);
+            const advice = selectRandomFromArray(YILDIZNAME_TEXTS.advice, 2);
+
+            let questionAnswer = '';
+            if (formData.question.trim()) {
+                const answers = [
+                    "Sorduğunuz konu hakkında sabırlı olmanız gerekiyor. Zaman her şeyi çözecek.",
+                    "Bu konuda sezgilerinizi dinleyin. İçinizden gelen ses sizi doğru yöne götürecek.",
+                    "Yakın çevrenizden destek alacağınız bir dönemdesiniz.",
+                    "Bu durumda aceleci davranmayın. Doğru zaman geldiğinde her şey yerine oturacak.",
+                    "Pozitif düşünceleriniz bu konuda size yardımcı olacak.",
+                    "Bu konu hakkında yeni bir bakış açısı geliştirmeniz gerekebilir."
+                ];
+                questionAnswer = selectRandomFromArray(answers);
+            }
+
+            return {
+                destinyNumber,
+                personality,
+                future,
+                advice,
+                luckyNumbers,
+                luckyColors,
+                questionAnswer
+            };
+        }
+
+        document.getElementById('yildizname-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                motherName: document.getElementById('motherName').value,
+                birthDate: document.getElementById('birthDate').value,
+                question: document.getElementById('question').value
+            };
+
+            const analysis = generateAnalysis(formData);
+            displayResults(analysis, formData);
+        });
+
+        function displayResults(analysis, formData) {
+            const resultsDiv = document.getElementById('results');
+            const contentDiv = document.getElementById('analysisContent');
+            
+            let html = `
+                <div class="result-section">
+                    <h3>🎯 Kişilik Analizi</h3>
+                    ${analysis.personality.map(text => `<p>${text}</p>`).join('')}
+                </div>
+
+                <div class="result-section">
+                    <h3>🔮 Gelecek Tahminleri</h3>
+                    ${analysis.future.map(text => `<p>${text}</p>`).join('')}
+                </div>
+
+                <div class="result-section">
+                    <h3>💡 Öneriler</h3>
+                    ${analysis.advice.map(text => `<p>${text}</p>`).join('')}
+                </div>
+
+                <div class="result-section">
+                    <h3>🍀 Şans Numaralarınız</h3>
+                    <div class="numbers">
+                        ${analysis.luckyNumbers.map(num => `<div class="number">${num}</div>`).join('')}
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h3>🎨 Şanslı Renkleriniz</h3>
+                    <div class="colors">
+                        ${analysis.luckyColors.map(color => 
+                            `<div class="color" style="background-color: ${color.hex}" title="${color.name}"></div>`
+                        ).join('')}
+                    </div>
+                </div>
+            `;
+
+            if (formData.question.trim()) {
+                html += `
+                    <div class="result-section">
+                        <h3>❓ Sorunuzun Cevabı</h3>
+                        <p><strong>Soru:</strong> ${formData.question}</p>
+                        <p><strong>Cevap:</strong> ${analysis.questionAnswer}</p>
+                    </div>
+                `;
+            }
+
+            contentDiv.innerHTML = html;
+            document.getElementById('formContainer').style.display = 'none';
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function newAnalysis() {
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('yildizname-form').reset();
+            document.getElementById('formContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
